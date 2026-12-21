@@ -488,10 +488,10 @@ int sortnodes(Project *pr)
             {
                 // ... k is the index of the next link incident on node i
                 k = alink->link;
-
+/*
                 // ... skip link if flow is negligible
                 if (qual->FlowDir[k] == 0) continue;
-
+*/
                 // ... link has flow out of node (downstream node n not equal to i)
                 n = net->Link[k].N2;
                 if (qual->FlowDir[k] < 0) n = net->Link[k].N1;

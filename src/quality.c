@@ -171,7 +171,7 @@ int initqual(Project *pr)
     initsegs(pr);
 
     // Initialize link flow direction indicator
-    for (i = 1; i <= net->Nlinks; i++) qual->FlowDir[i] = ZERO_FLOW;
+    for (i = 1; i <= net->Nlinks; i++) qual->FlowDir[i] = POSITIVE;  ////ZERO_FLOW;
 
     // Initialize avg. reaction rates
     qual->Wbulk = 0.0;
@@ -681,6 +681,13 @@ int flowdirchanged(Project *pr)
     {
         // Determine sign (+1 or -1) of new flow rate
         olddir = qual->FlowDir[k];
+        newdir = SGN(hyd->LinkFlow[k]);
+        if (newdir != olddir)
+        {
+            reversesegs(pr, k);
+            result = TRUE;
+        }
+/*        
         q = (hyd->LinkStatus[k] <= CLOSED) ? 0.0 : hyd->LinkFlow[k];
         newdir = SGN(q);
 
@@ -694,7 +701,7 @@ int flowdirchanged(Project *pr)
         // result to true (e.g., if a link's positive flow becomes
         // negligible then the network still needs to be re-sorted)
         if (newdir != olddir) result = TRUE;
-
+*/
         // ... replace old flow direction with the new direction
         qual->FlowDir[k] = newdir;
     }
