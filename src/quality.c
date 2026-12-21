@@ -171,7 +171,7 @@ int initqual(Project *pr)
     initsegs(pr);
 
     // Initialize link flow direction indicator
-    for (i = 1; i <= net->Nlinks; i++) qual->FlowDir[i] = POSITIVE;  ////ZERO_FLOW;
+    for (i = 1; i <= net->Nlinks; i++) qual->FlowDir[i] = POSITIVE;
 
     // Initialize avg. reaction rates
     qual->Wbulk = 0.0;
@@ -243,7 +243,7 @@ int runqual(Project *pr, long *t)
             if (qual->Reactflag && qual->Qualflag != AGE) ratecoeffs(pr);
 
             // ... topologically sort network nodes if flow directions change
-            if (flowdirchanged(pr) == TRUE)
+            if (flowdirchanged(pr) == TRUE || time->Qtime == 0)
             {
                 errcode = sortnodes(pr);
             }
